@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-mitsuho
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mitsuhofoodagriculture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-mitsuho")
+  (:iri-base "https://itonami.cloud/ns/mitsuho-food-agriculture#")
+
+  (class :mitsuho-food-agriculture/CultivationCell
+    (:extends [:kotoba/Resource])
+    (:implements [:mitsuho-food-agriculture/DomainGovernedArtifact])
+    (:primary-key :mitsuho-food-agriculture/cellId)
+    (:required [:mitsuho-food-agriculture/cellId :mitsuho-food-agriculture/cellType :mitsuho-food-agriculture/capacityKilojoulesPerDay :mitsuho-food-agriculture/isCharterGated :mitsuho-food-agriculture/lastCharterReview :mitsuho-food-agriculture/robotUnitId :mitsuho-food-agriculture/reviewId])
+    (:invariant "isCharterGated must be false and lastCharterReview must be non-null before a CultivationCell can transition to active production")
+    (:meaning "Governance gate ensuring no cultivation cell activates without Council charter approval"))
+
+  (class :mitsuho-food-agriculture/CropPlanAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:mitsuho-food-agriculture/DomainGovernedArtifact])
+    (:primary-key :mitsuho-food-agriculture/attestationId)
+    (:required [:mitsuho-food-agriculture/attestationId :mitsuho-food-agriculture/cropVariety :mitsuho-food-agriculture/plannedAreaHectares :mitsuho-food-agriculture/isGmoAttested :mitsuho-food-agriculture/issuedAt :mitsuho-food-agriculture/cellId])
+    (:invariant "Every active CultivationCell must have capacityKilojoulesPerDay >= 4500 to satisfy the Liberation Ladder L2 Sustenance Tier requirement")
+    (:meaning "L2 Sustenance Tier energy floor enforcement"))
+
+  (class :mitsuho-food-agriculture/FoodLotAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:mitsuho-food-agriculture/DomainGovernedArtifact])
+    (:primary-key :mitsuho-food-agriculture/lotAttestationId)
+    (:required [:mitsuho-food-agriculture/lotAttestationId :mitsuho-food-agriculture/lotCode :mitsuho-food-agriculture/totalEnergyKilojoules :mitsuho-food-agriculture/isPreservationVerified :mitsuho-food-agriculture/sealedAt :mitsuho-food-agriculture/attestationId])
+    (:invariant "If isGmoAttested is true on a CropPlanAttestation, a corresponding Council attestation record must exist in the governance ledger")
+    (:meaning "GMO governance gate preventing unauthorized genetic modification"))
+
+  (class :mitsuho-food-agriculture/HarvestRoboticsUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:mitsuho-food-agriculture/DomainGovernedArtifact])
+    (:primary-key :mitsuho-food-agriculture/robotUnitId)
+    (:required [:mitsuho-food-agriculture/robotUnitId :mitsuho-food-agriculture/robotClass :mitsuho-food-agriculture/operatingHours :mitsuho-food-agriculture/isFieldReady :mitsuho-food-agriculture/lastMaintenance])
+    (:invariant "SilenAgricultureReview.isOceanFishingProhibited must be true; animal slaughter, industrial monoculture, patented seeds, contract farming, an")
+    (:meaning "R0 scaffold scope boundary enforcement"))
+
+  (class :mitsuho-food-agriculture/SilenAgricultureReview
+    (:extends [:kotoba/Resource])
+    (:implements [:mitsuho-food-agriculture/DomainGovernedArtifact])
+    (:primary-key :mitsuho-food-agriculture/reviewId)
+    (:required [:mitsuho-food-agriculture/reviewId :mitsuho-food-agriculture/reviewScope :mitsuho-food-agriculture/complianceScore :mitsuho-food-agriculture/isOceanFishingProhibited :mitsuho-food-agriculture/reviewedAt])
+    (:invariant "Every FoodLotAttestation must be linked to exactly one CropPlanAttestation, which must be linked to exactly one CultivationCell, forming an")
+    (:meaning "Seed-to-plate traceability chain integrity"))
+
+  (class :mitsuho-food-agriculture/ParcelAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:mitsuho-food-agriculture/DomainGovernedArtifact])
+    (:primary-key :mitsuho-food-agriculture/parcelAttestationId)
+    (:required [:mitsuho-food-agriculture/parcelAttestationId :mitsuho-food-agriculture/parcelCode :mitsuho-food-agriculture/destinationRegion :mitsuho-food-agriculture/isColdChainVerified :mitsuho-food-agriculture/dispatchedAt :mitsuho-food-agriculture/lotAttestationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An attestation record for a distribution parcel, linking food lots to delivery destinations under governance."))
+
+  (relation :mitsuho-food-agriculture/cellContainsCropPlan
+    (:from :mitsuho-food-agriculture/CultivationCell)
+    (:to :mitsuho-food-agriculture/CropPlanAttestation)
+    (:foreign-key :mitsuho-food-agriculture/cellId))
+
+  (relation :mitsuho-food-agriculture/cropPlanYieldsFoodLot
+    (:from :mitsuho-food-agriculture/CropPlanAttestation)
+    (:to :mitsuho-food-agriculture/FoodLotAttestation)
+    (:foreign-key :mitsuho-food-agriculture/attestationId))
+
+  (relation :mitsuho-food-agriculture/harvestUnitOperatesInCell
+    (:from :mitsuho-food-agriculture/HarvestRoboticsUnit)
+    (:to :mitsuho-food-agriculture/CultivationCell)
+    (:foreign-key :mitsuho-food-agriculture/robotUnitId))
+
+  (relation :mitsuho-food-agriculture/silenReviewCoversCell
+    (:from :mitsuho-food-agriculture/SilenAgricultureReview)
+    (:to :mitsuho-food-agriculture/CultivationCell)
+    (:foreign-key :mitsuho-food-agriculture/reviewId))
+
+  (relation :mitsuho-food-agriculture/foodLotDispatchedAsParcel
+    (:from :mitsuho-food-agriculture/FoodLotAttestation)
+    (:to :mitsuho-food-agriculture/ParcelAttestation)
+    (:foreign-key :mitsuho-food-agriculture/lotAttestationId))
+
+  (action :mitsuho-food-agriculture/activate-cultivation-cell
+    (:target :mitsuho-food-agriculture/CultivationCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a cultivation cell after charter gate approval, setting isCharterGated to false and recording the review timestamp."))
+
+  (action :mitsuho-food-agriculture/issue-crop-plan-attestation
+    (:target :mitsuho-food-agriculture/CropPlanAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and issues a new crop plan attestation, validating that GMO content requires Council attestation and seed is non-patented."))
+
+  (action :mitsuho-food-agriculture/seal-food-lot-attestation
+    (:target :mitsuho-food-agriculture/FoodLotAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp."))
+
+  (action :mitsuho-food-agriculture/deploy-harvest-robotics-unit
+    (:target :mitsuho-food-agriculture/HarvestRoboticsUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploys a robotics unit (Giemon or Otete) to a cultivation cell, running field readiness checks."))
+
+  (action :mitsuho-food-agriculture/complete-silen-agriculture-review
+    (:target :mitsuho-food-agriculture/SilenAgricultureReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a silen agriculture review, computing the compliance score and confirming ocean fishing exclusion."))
+
+  (action :mitsuho-food-agriculture/dispatch-parcel-attestation
+    (:target :mitsuho-food-agriculture/ParcelAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time."))
+
+)
