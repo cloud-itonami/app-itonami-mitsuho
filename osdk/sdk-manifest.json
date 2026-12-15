@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mitsuho-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMitsuho",
+  "ontologySha256": "51848c128fded8f5d362d7e8cdeb7ad425c9d368412955497638b99e9d966f29",
+  "ontologyMetadataSha256": "12bca7bc8e286006241166cbcdadb7f45ea8243ab20b7bef00649c793a938f26",
+  "sdkTreeSha256": "0190e90961320a87c804e5cb90a35e9191e998aa3633c746d67db783f2067ff9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ebd38201e70be949cff6d134c4dbb4891bb62649a3084194b2491d7fc5cab903"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5b355b23e4f6f4a5c70577e27cdebf99d81afa8ec0bbe3c894f8891d80c20129"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b2679cad350be8a0e15d8c056601b4f2c1d5da2c4dd01d5c936f18fe63eda0fe"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCultivationCell.ts",
+      "sha256": "96bcf6df818dc0328f4bd82a83396223ddd04c41a4c3c123a4a9307ea8bc8122"
+    },
+    {
+      "path": "sdk/ontology/actions/completeSilenAgricultureReview.ts",
+      "sha256": "a8cb7930a1e936a7dfe85a557a00056af119d8d493e5f69519c1b74f30efdcbb"
+    },
+    {
+      "path": "sdk/ontology/actions/deployHarvestRoboticsUnit.ts",
+      "sha256": "a076cb2c63898cb17ff8cc47bf6fb7e14c5fe787d324d75f7997999f1a6b9bab"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchParcelAttestation.ts",
+      "sha256": "0d20df72150495e2a2f7fd121fc959bac417b0964a1c780ee849d47eac7ef440"
+    },
+    {
+      "path": "sdk/ontology/actions/issueCropPlanAttestation.ts",
+      "sha256": "ba4691db99a7186eef593949cd01865fc3ac4bfcc76f74f7fca88da7d2d9da7c"
+    },
+    {
+      "path": "sdk/ontology/actions/sealFoodLotAttestation.ts",
+      "sha256": "bcff02ba07e29374ba8cf42b3455869b5735adf91ad7a484439a68bb1d991394"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e86803692ce97fca91b503bb8ebd4aad901ef73479e67880bd505eb53b8042f8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "56b9335e33e478e86e24732132e63ee87cb8c70d8471317067e5b846cc67e945"
+    },
+    {
+      "path": "sdk/ontology/objects/CropPlanAttestation.ts",
+      "sha256": "31c0b52c40b5aaa3fc9bcac1ffe9dc65df2b3df540361162222e4baa3c0cfb88"
+    },
+    {
+      "path": "sdk/ontology/objects/CultivationCell.ts",
+      "sha256": "e540367f275a59de7f922fe622fb78a3b885b44e6f5cb741d4d5f77324ca2fb1"
+    },
+    {
+      "path": "sdk/ontology/objects/FoodLotAttestation.ts",
+      "sha256": "0b1730953cb05232b9fb1e867a701efa43b1b68235971fe934157c099f9d5d5e"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestRoboticsUnit.ts",
+      "sha256": "1de57abb6ee4619d0dbd25017d2b9d900f73b1b9bf8771f789a5a21c9f4bd9d2"
+    },
+    {
+      "path": "sdk/ontology/objects/ParcelAttestation.ts",
+      "sha256": "6a29651a6323edf53534206d2788fd1beed714d67d5f1e13d9e3a3232dcab13b"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenAgricultureReview.ts",
+      "sha256": "b0ad10a7cbdde592fdc17502994b3e27ae26701b1dc5accc3b104a1cfaae4752"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
