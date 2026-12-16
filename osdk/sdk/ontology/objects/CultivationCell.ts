@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropPlanAttestation } from './CropPlanAttestation.js';
 import type { HarvestRoboticsUnit } from './HarvestRoboticsUnit.js';
+import type { CropPlanAttestation } from './CropPlanAttestation.js';
 import type { SilenAgricultureReview } from './SilenAgricultureReview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +21,55 @@ import type {
 
 export namespace CultivationCell {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'active'
+    | 'canonicalTargetId'
     | 'capacityKilojoulesPerDay'
-    | 'cellId'
     | 'cellType'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'gmoAttestationRequired'
     | 'governanceStatus'
-    | 'isCharterGated'
-    | 'lastCharterReview'
-    | 'reviewId'
-    | 'robotUnitId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly cropPlanAttestations: CropPlanAttestation.ObjectSet;
-    readonly harvestRoboticsUnit: $SingleLinkAccessor<HarvestRoboticsUnit>;
-    readonly silenAgricultureReview: $SingleLinkAccessor<SilenAgricultureReview>;
+    readonly deployedUnits: HarvestRoboticsUnit.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly silenAgricultureReviews: SilenAgricultureReview.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKilojoulesPerDay'
+     *   display name: 'ActivatedAt'
      */
-    readonly capacityKilojoulesPerDay: $PropType['double'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'Active'
      */
-    readonly cellId: $PropType['string'];
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityKilojoulesPerDay'
+     */
+    readonly capacityKilojoulesPerDay: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +91,21 @@ export namespace CultivationCell {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GmoAttestationRequired'
+     */
+    readonly gmoAttestationRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +115,15 @@ export namespace CultivationCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsCharterGated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCharterGated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCharterReview'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastCharterReview: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReviewId'
-     */
-    readonly reviewId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RobotUnitId'
-     */
-    readonly robotUnitId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +157,16 @@ export interface CultivationCell extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CultivationCell';
-  primaryKeyApiName: 'cellId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CultivationCell.ObjectSet;
     props: CultivationCell.Props;
     linksType: CultivationCell.Links;
     strictProps: CultivationCell.StrictProps;
-    requiredProps: 'cellId';
+    requiredProps: 'entityId';
     apiName: 'CultivationCell';
-    description: 'A production cell (field, aquaculture pond, fermentation vessel, or robotics bay) within the Mitsuho actor, governed by charter gates and ISIC Rev.5 0161 classification.';
+    description: 'A governed production cell (field, aquaculture tank, fermentation chamber, or robotics bay) within the mitsuho food-and-agriculture actor, classified by ISIC Rev.5 0161.';
     displayName: 'Cultivation Cell';
     icon: {
       type: 'blueprint';
@@ -157,32 +175,46 @@ export interface CultivationCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       cropPlanAttestations: $ObjectMetadata.Link<CropPlanAttestation, true>;
-      harvestRoboticsUnit: $ObjectMetadata.Link<HarvestRoboticsUnit, false>;
-      silenAgricultureReview: $ObjectMetadata.Link<SilenAgricultureReview, false>;
+      deployedUnits: $ObjectMetadata.Link<HarvestRoboticsUnit, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      silenAgricultureReviews: $ObjectMetadata.Link<SilenAgricultureReview, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CapacityKilojoulesPerDay'
        */
       capacityKilojoulesPerDay: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellId'
-       */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +236,21 @@ export interface CultivationCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GmoAttestationRequired'
+       */
+      gmoAttestationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +260,15 @@ export interface CultivationCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCharterGated'
+       *   display name: 'OntologyVerificationState'
        */
-      isCharterGated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCharterReview'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastCharterReview: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReviewId'
-       */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RobotUnitId'
-       */
-      robotUnitId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +284,7 @@ export interface CultivationCell extends $ObjectTypeDefinition {
     };
     rid: 'ri.CultivationCell';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +294,7 @@ export const CultivationCell = {
   type: 'object',
   apiName: 'CultivationCell',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CultivationCell',

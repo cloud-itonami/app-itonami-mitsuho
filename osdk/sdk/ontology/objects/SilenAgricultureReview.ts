@@ -17,29 +17,45 @@ import type {
 
 export namespace SilenAgricultureReview {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'charterGatePassed'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOceanFishingProhibited'
-    | 'reviewedAt'
-    | 'reviewId'
-    | 'reviewScope'
+    | 'maturityLevel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resourceGatePassed'
+    | 'reviewDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cultivationCells: CultivationCell.ObjectSet;
+    readonly reviewedCell: $SingleLinkAccessor<CultivationCell>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterGatePassed'
+     */
+    readonly charterGatePassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +71,12 @@ export namespace SilenAgricultureReview {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,27 +89,33 @@ export namespace SilenAgricultureReview {
     /**
      *   property status: active
      *
-     *   display name: 'IsOceanFishingProhibited'
+     *   display name: 'MaturityLevel'
      */
-    readonly isOceanFishingProhibited: $PropType['boolean'] | undefined;
+    readonly maturityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewScope'
+     *   display name: 'ResourceGatePassed'
      */
-    readonly reviewScope: $PropType['string'] | undefined;
+    readonly resourceGatePassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewDigest'
+     */
+    readonly reviewDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface SilenAgricultureReview extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SilenAgricultureReview';
-  primaryKeyApiName: 'reviewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SilenAgricultureReview.ObjectSet;
     props: SilenAgricultureReview.Props;
     linksType: SilenAgricultureReview.Links;
     strictProps: SilenAgricultureReview.StrictProps;
-    requiredProps: 'reviewId';
+    requiredProps: 'entityId';
     apiName: 'SilenAgricultureReview';
-    description: 'A governance review record for silen (submerged/aquaculture) agriculture operations, produced via the lex/silenAgricultureReview lexicon.';
+    description: 'A governed review record for silen (silent/autonomous) agriculture operations, carrying charter gates and maturity assessments.';
     displayName: 'Silen Agriculture Review';
     icon: {
       type: 'blueprint';
@@ -139,24 +167,36 @@ export interface SilenAgricultureReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultivationCells: $ObjectMetadata.Link<CultivationCell, true>;
+      reviewedCell: $ObjectMetadata.Link<CultivationCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reviewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterGatePassed'
+       */
+      charterGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +212,12 @@ export interface SilenAgricultureReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,27 +230,33 @@ export interface SilenAgricultureReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOceanFishingProhibited'
+       *   display name: 'MaturityLevel'
        */
-      isOceanFishingProhibited: $PropertyDef<'boolean', 'nullable', 'single'>;
+      maturityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewScope'
+       *   display name: 'ResourceGatePassed'
        */
-      reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
+      resourceGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewDigest'
+       */
+      reviewDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface SilenAgricultureReview extends $ObjectTypeDefinition {
     };
     rid: 'ri.SilenAgricultureReview';
     status: 'ACTIVE';
-    titleProperty: 'reviewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const SilenAgricultureReview = {
   type: 'object',
   apiName: 'SilenAgricultureReview',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reviewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SilenAgricultureReview',

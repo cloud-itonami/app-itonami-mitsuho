@@ -17,36 +17,37 @@ import type {
 
 export namespace ParcelAttestation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationRegion'
     | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isColdChainVerified'
-    | 'lotAttestationId'
-    | 'parcelAttestationId'
-    | 'parcelCode'
+    | 'ontologyVerificationState'
+    | 'parcelDigest'
+    | 'recipientDid'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly foodLotAttestation: $SingleLinkAccessor<FoodLotAttestation>;
+    readonly sourceFoodLot: $SingleLinkAccessor<FoodLotAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DestinationRegion'
+     *   display name: 'CreatedAt'
      */
-    readonly destinationRegion: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +63,12 @@ export namespace ParcelAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +81,27 @@ export namespace ParcelAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsColdChainVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isColdChainVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotAttestationId'
+     *   display name: 'ParcelDigest'
      */
-    readonly lotAttestationId: $PropType['string'] | undefined;
+    readonly parcelDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParcelAttestationId'
+     *   display name: 'RecipientDid'
      */
-    readonly parcelAttestationId: $PropType['string'];
+    readonly recipientDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParcelCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parcelCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +135,16 @@ export interface ParcelAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ParcelAttestation';
-  primaryKeyApiName: 'parcelAttestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ParcelAttestation.ObjectSet;
     props: ParcelAttestation.Props;
     linksType: ParcelAttestation.Links;
     strictProps: ParcelAttestation.StrictProps;
-    requiredProps: 'parcelAttestationId';
+    requiredProps: 'entityId';
     apiName: 'ParcelAttestation';
-    description: 'An attestation record for a distribution parcel, linking food lots to delivery destinations under governance.';
+    description: 'A governed attestation lexicon record dispatching a food parcel to a designated recipient, carrying egress and chain-of-custody gates.';
     displayName: 'Parcel Attestation';
     icon: {
       type: 'blueprint';
@@ -146,30 +153,30 @@ export interface ParcelAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      foodLotAttestation: $ObjectMetadata.Link<FoodLotAttestation, false>;
+      sourceFoodLot: $ObjectMetadata.Link<FoodLotAttestation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'parcelAttestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationRegion'
-       */
-      destinationRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +192,12 @@ export interface ParcelAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +210,27 @@ export interface ParcelAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsColdChainVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isColdChainVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotAttestationId'
+       *   display name: 'ParcelDigest'
        */
-      lotAttestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      parcelDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParcelAttestationId'
+       *   display name: 'RecipientDid'
        */
-      parcelAttestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      recipientDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParcelCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      parcelCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +246,7 @@ export interface ParcelAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.ParcelAttestation';
     status: 'ACTIVE';
-    titleProperty: 'parcelAttestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const ParcelAttestation = {
   type: 'object',
   apiName: 'ParcelAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'parcelAttestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ParcelAttestation',

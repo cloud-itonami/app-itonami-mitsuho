@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace sealFoodLotAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,6 +29,18 @@ export namespace sealFoodLotAttestation {
       nullable: false;
       type: 'boolean';
     };
+    energyContentKilojoules: {
+      displayName: 'EnergyContentKilojoules';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,35 +53,35 @@ export namespace sealFoodLotAttestation {
       nullable: false;
       type: 'string';
     };
-    isPreservationVerified: {
-      displayName: 'IsPreservationVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lotAttestationId: {
-      displayName: 'LotAttestationId';
+    lotDigest: {
+      displayName: 'LotDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lotCode: {
-      displayName: 'LotCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    preservationMethod: {
+      displayName: 'PreservationMethod';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sealedAt: {
       displayName: 'SealedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    totalEnergyKilojoules: {
-      displayName: 'TotalEnergyKilojoules';
-      multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace sealFoodLotAttestation {
   };
 
   /**
-   * Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp.
+   * Seals a food production lot attestation, computing the lot digest, recording energy content, and applying preservation method gates.
    */
   export interface Params {
-    readonly attestationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly energyContentKilojoules: ActionParam.PrimitiveType<'double'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPreservationVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly lotDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly lotAttestationId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lotCode: ActionParam.PrimitiveType<'string'>;
+    readonly preservationMethod?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sealedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalEnergyKilojoules: ActionParam.PrimitiveType<'double'>;
+    readonly sealedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace sealFoodLotAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp.
+     * Seals a food production lot attestation, computing the lot digest, recording energy content, and applying preservation method gates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: sealFoodLotAttestation.Params,
@@ -132,29 +148,31 @@ export namespace sealFoodLotAttestation {
 }
 
 /**
- * Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp.
+ * Seals a food production lot attestation, computing the lot digest, recording energy content, and applying preservation method gates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [attestationId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} energyContentKilojoules
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPreservationVerified
- * @param {ActionParam.PrimitiveType<"string">} lotAttestationId
- * @param {ActionParam.PrimitiveType<"string">} lotCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [sealedAt]
- * @param {ActionParam.PrimitiveType<"double">} totalEnergyKilojoules
+ * @param {ActionParam.PrimitiveType<"string">} lotDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [preservationMethod]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sealedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface sealFoodLotAttestation extends ActionDefinition<sealFoodLotAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sealFoodLotAttestation';
-    description: 'Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp.';
+    description: 'Seals a food production lot attestation, computing the lot digest, recording energy content, and applying preservation method gates.';
     displayName: 'Seal Food Lot Attestation';
     modifiedEntities: {
       FoodLotAttestation: {

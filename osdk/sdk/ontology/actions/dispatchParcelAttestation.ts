@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchParcelAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    destinationRegion: {
-      displayName: 'DestinationRegion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     dispatchedAt: {
       displayName: 'DispatchedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -34,6 +34,12 @@ export namespace dispatchParcelAttestation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,28 +53,28 @@ export namespace dispatchParcelAttestation {
       nullable: false;
       type: 'string';
     };
-    isColdChainVerified: {
-      displayName: 'IsColdChainVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lotAttestationId: {
-      displayName: 'LotAttestationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    parcelAttestationId: {
-      displayName: 'ParcelAttestationId';
+    parcelDigest: {
+      displayName: 'ParcelDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    parcelCode: {
-      displayName: 'ParcelCode';
+    recipientDid: {
+      displayName: 'RecipientDid';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +92,30 @@ export namespace dispatchParcelAttestation {
   };
 
   /**
-   * Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time.
+   * Dispatches a food parcel attestation, validating egress posture under Green-Cross ADR-2608130100 and binding recipient DID for chain-of-custody.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly destinationRegion: ActionParam.PrimitiveType<'string'>;
-
-    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isColdChainVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lotAttestationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parcelDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly parcelAttestationId: ActionParam.PrimitiveType<'string'>;
+    readonly recipientDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly parcelCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace dispatchParcelAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time.
+     * Dispatches a food parcel attestation, validating egress posture under Green-Cross ADR-2608130100 and binding recipient DID for chain-of-custody.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchParcelAttestation.Params,
@@ -132,29 +140,30 @@ export namespace dispatchParcelAttestation {
 }
 
 /**
- * Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time.
+ * Dispatches a food parcel attestation, validating egress posture under Green-Cross ADR-2608130100 and binding recipient DID for chain-of-custody.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationRegion
- * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isColdChainVerified
- * @param {ActionParam.PrimitiveType<"string">} [lotAttestationId]
- * @param {ActionParam.PrimitiveType<"string">} parcelAttestationId
- * @param {ActionParam.PrimitiveType<"string">} parcelCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} parcelDigest
+ * @param {ActionParam.PrimitiveType<"string">} recipientDid
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchParcelAttestation extends ActionDefinition<dispatchParcelAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchParcelAttestation';
-    description: 'Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time.';
+    description: 'Dispatches a food parcel attestation, validating egress posture under Green-Cross ADR-2608130100 and binding recipient DID for chain-of-custody.';
     displayName: 'Dispatch Parcel Attestation';
     modifiedEntities: {
       ParcelAttestation: {

@@ -18,37 +18,39 @@ import type {
 
 export namespace CropPlanAttestation {
   export type PropertyKeys =
-    | 'attestationId'
-    | 'cellId'
+    | 'canonicalTargetId'
+    | 'councilGated'
     | 'createdAt'
-    | 'cropVariety'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGmoAttested'
     | 'issuedAt'
-    | 'plannedAreaHectares'
+    | 'ontologyVerificationState'
+    | 'planDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'witnessGated';
 
   export interface Links {
-    readonly cultivationCell: $SingleLinkAccessor<CultivationCell>;
     readonly foodLotAttestations: FoodLotAttestation.ObjectSet;
+    readonly governingCell: $SingleLinkAccessor<CultivationCell>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CouncilGated'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly councilGated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +60,15 @@ export namespace CropPlanAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'CropVariety'
-     */
-    readonly cropVariety: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,21 +84,27 @@ export namespace CropPlanAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsGmoAttested'
-     */
-    readonly isGmoAttested: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedAreaHectares'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedAreaHectares: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlanDigest'
+     */
+    readonly planDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +117,12 @@ export namespace CropPlanAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WitnessGated'
+     */
+    readonly witnessGated: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,16 +144,16 @@ export interface CropPlanAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CropPlanAttestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CropPlanAttestation.ObjectSet;
     props: CropPlanAttestation.Props;
     linksType: CropPlanAttestation.Links;
     strictProps: CropPlanAttestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'CropPlanAttestation';
-    description: 'A signed attestation record governing a crop plan, produced via the lex/cropPlanAttestation lexicon and wire/lexicons/cropPlanAttestation.json schema.';
+    description: 'A governed attestation lexicon record binding a crop plan to a cultivation cell, carrying Council and witness gates for production authorization.';
     displayName: 'Crop Plan Attestation';
     icon: {
       type: 'blueprint';
@@ -148,31 +162,31 @@ export interface CropPlanAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultivationCell: $ObjectMetadata.Link<CultivationCell, false>;
       foodLotAttestations: $ObjectMetadata.Link<FoodLotAttestation, true>;
+      governingCell: $ObjectMetadata.Link<CultivationCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CouncilGated'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      councilGated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +196,15 @@ export interface CropPlanAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CropVariety'
-       */
-      cropVariety: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +220,27 @@ export interface CropPlanAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGmoAttested'
-       */
-      isGmoAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedAreaHectares'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedAreaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlanDigest'
+       */
+      planDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,10 +253,16 @@ export interface CropPlanAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WitnessGated'
+       */
+      witnessGated: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.CropPlanAttestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const CropPlanAttestation = {
   type: 'object',
   apiName: 'CropPlanAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CropPlanAttestation',
