@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-mitsuho
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mitsuhoagricultureontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-mitsuho")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5611)
+    (:md/sha256 "2235d89c42cddd2f4d1c218ee29f130acbed45169010b49511f97a3788054419"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2442)
+    (:md/sha256 "5437f71cee0c2b8e1d6333dc58e62420615b5f4cf79e737d1fc2df9a7bed9bb4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4190)
+    (:md/sha256 "baa951b32f8b326b21470f41fd46dcaf6a77818855c36475b8abe7359f25f3f7"))
+
+)

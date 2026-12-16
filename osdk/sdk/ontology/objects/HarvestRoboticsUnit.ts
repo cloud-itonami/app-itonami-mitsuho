@@ -17,23 +17,32 @@ import type {
 
 export namespace HarvestRoboticsUnit {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFieldReady'
-    | 'lastMaintenance'
-    | 'operatingHours'
-    | 'robotClass'
-    | 'robotUnitId'
+    | 'harvestThroughputPerHour'
+    | 'ontologyVerificationState'
+    | 'operational'
+    | 'repositoryAnchorId'
+    | 'roboticsClass'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cultivationCells: CultivationCell.ObjectSet;
+    readonly hostCell: $SingleLinkAccessor<CultivationCell>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +52,21 @@ export namespace HarvestRoboticsUnit {
     /**
      *   property status: active
      *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,33 +82,33 @@ export namespace HarvestRoboticsUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IsFieldReady'
+     *   display name: 'HarvestThroughputPerHour'
      */
-    readonly isFieldReady: $PropType['boolean'] | undefined;
+    readonly harvestThroughputPerHour: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenance: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingHours'
+     *   display name: 'Operational'
      */
-    readonly operatingHours: $PropType['integer'] | undefined;
+    readonly operational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotClass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotClass: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotUnitId'
+     *   display name: 'RoboticsClass'
      */
-    readonly robotUnitId: $PropType['string'];
+    readonly roboticsClass: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface HarvestRoboticsUnit extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HarvestRoboticsUnit';
-  primaryKeyApiName: 'robotUnitId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HarvestRoboticsUnit.ObjectSet;
     props: HarvestRoboticsUnit.Props;
     linksType: HarvestRoboticsUnit.Links;
     strictProps: HarvestRoboticsUnit.StrictProps;
-    requiredProps: 'robotUnitId';
+    requiredProps: 'entityId';
     apiName: 'HarvestRoboticsUnit';
-    description: 'A robotics unit (Giemon crawler or Otete arm) deployed for harvest operations, inheriting capabilities from the kuni-umi platform.';
+    description: 'An autonomous or semi-autonomous robotics unit (Giemon-class crawler or higher) deployed for harvest operations within a cultivation cell.';
     displayName: 'Harvest Robotics Unit';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface HarvestRoboticsUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultivationCells: $ObjectMetadata.Link<CultivationCell, true>;
+      hostCell: $ObjectMetadata.Link<CultivationCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotUnitId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +187,21 @@ export interface HarvestRoboticsUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +217,33 @@ export interface HarvestRoboticsUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFieldReady'
+       *   display name: 'HarvestThroughputPerHour'
        */
-      isFieldReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      harvestThroughputPerHour: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenance'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingHours'
+       *   display name: 'Operational'
        */
-      operatingHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      operational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotClass'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotClass: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotUnitId'
+       *   display name: 'RoboticsClass'
        */
-      robotUnitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      roboticsClass: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface HarvestRoboticsUnit extends $ObjectTypeDefinition {
     };
     rid: 'ri.HarvestRoboticsUnit';
     status: 'ACTIVE';
-    titleProperty: 'robotUnitId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const HarvestRoboticsUnit = {
   type: 'object',
   apiName: 'HarvestRoboticsUnit',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotUnitId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HarvestRoboticsUnit',

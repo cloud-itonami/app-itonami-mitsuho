@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-mitsuho under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,70 +128,24 @@ export const objCultivationCell = defineObject({
   apiName: "CultivationCell",
   displayName: "Cultivation Cell",
   pluralDisplayName: "Cultivation Cells",
-  description: "A production cell (field, aquaculture pond, fermentation vessel, or robotics bay) within the Mitsuho actor, governed by charter gates and ISIC Rev.5 0161 classification.",
-  primaryKeyPropertyApiName: "cellId",
-  titlePropertyApiName: "cellId",
+  description: "A governed production cell (field, aquaculture tank, fermentation chamber, or robotics bay) within the mitsuho food-and-agriculture actor, classified by ISIC Rev.5 0161.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cellId: str(),
+    entityId: str(),
     cellType: str(),
     capacityKilojoulesPerDay: dbl(),
-    isCharterGated: bool(),
-    lastCharterReview: ts(),
-    robotUnitId: str(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCropPlanAttestation = defineObject({
-  apiName: "CropPlanAttestation",
-  displayName: "Crop Plan Attestation",
-  pluralDisplayName: "Crop Plan Attestations",
-  description: "A signed attestation record governing a crop plan, produced via the lex/cropPlanAttestation lexicon and wire/lexicons/cropPlanAttestation.json schema.",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    attestationId: str(),
-    cropVariety: str(),
-    plannedAreaHectares: dbl(),
-    isGmoAttested: bool(),
-    issuedAt: ts(),
-    cellId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFoodLotAttestation = defineObject({
-  apiName: "FoodLotAttestation",
-  displayName: "Food Lot Attestation",
-  pluralDisplayName: "Food Lot Attestations",
-  description: "A signed attestation for a food production lot, ensuring traceability from seed to plate under the L2 Sustenance Tier governance.",
-  primaryKeyPropertyApiName: "lotAttestationId",
-  titlePropertyApiName: "lotAttestationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    lotAttestationId: str(),
-    lotCode: str(),
-    totalEnergyKilojoules: dbl(),
-    isPreservationVerified: bool(),
-    sealedAt: ts(),
-    attestationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    active: bool(),
+    activatedAt: ts(),
+    gmoAttestationRequired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,43 +155,75 @@ export const objHarvestRoboticsUnit = defineObject({
   apiName: "HarvestRoboticsUnit",
   displayName: "Harvest Robotics Unit",
   pluralDisplayName: "Harvest Robotics Units",
-  description: "A robotics unit (Giemon crawler or Otete arm) deployed for harvest operations, inheriting capabilities from the kuni-umi platform.",
-  primaryKeyPropertyApiName: "robotUnitId",
-  titlePropertyApiName: "robotUnitId",
+  description: "An autonomous or semi-autonomous robotics unit (Giemon-class crawler or higher) deployed for harvest operations within a cultivation cell.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    robotUnitId: str(),
-    robotClass: str(),
-    operatingHours: int(),
-    isFieldReady: bool(),
-    lastMaintenance: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    roboticsClass: str(),
+    deployedAt: ts(),
+    operational: bool(),
+    harvestThroughputPerHour: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSilenAgricultureReview = defineObject({
-  apiName: "SilenAgricultureReview",
-  displayName: "Silen Agriculture Review",
-  pluralDisplayName: "Silen Agriculture Reviews",
-  description: "A governance review record for silen (submerged/aquaculture) agriculture operations, produced via the lex/silenAgricultureReview lexicon.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
+export const objCropPlanAttestation = defineObject({
+  apiName: "CropPlanAttestation",
+  displayName: "Crop Plan Attestation",
+  pluralDisplayName: "Crop Plan Attestations",
+  description: "A governed attestation lexicon record binding a crop plan to a cultivation cell, carrying Council and witness gates for production authorization.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reviewId: str(),
-    reviewScope: str(),
-    complianceScore: dbl(),
-    isOceanFishingProhibited: bool(),
-    reviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    planDigest: str(),
+    issuedAt: ts(),
+    councilGated: bool(),
+    witnessGated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFoodLotAttestation = defineObject({
+  apiName: "FoodLotAttestation",
+  displayName: "Food Lot Attestation",
+  pluralDisplayName: "Food Lot Attestations",
+  description: "A governed attestation lexicon record sealing a food production lot, binding quality, provenance, and safety gates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    lotDigest: str(),
+    sealedAt: ts(),
+    energyContentKilojoules: dbl(),
+    preservationMethod: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,28 +233,79 @@ export const objParcelAttestation = defineObject({
   apiName: "ParcelAttestation",
   displayName: "Parcel Attestation",
   pluralDisplayName: "Parcel Attestations",
-  description: "An attestation record for a distribution parcel, linking food lots to delivery destinations under governance.",
-  primaryKeyPropertyApiName: "parcelAttestationId",
-  titlePropertyApiName: "parcelAttestationId",
+  description: "A governed attestation lexicon record dispatching a food parcel to a designated recipient, carrying egress and chain-of-custody gates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    parcelAttestationId: str(),
-    parcelCode: str(),
-    destinationRegion: str(),
-    isColdChainVerified: bool(),
+    entityId: str(),
+    parcelDigest: str(),
     dispatchedAt: ts(),
-    lotAttestationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    recipientDid: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCellContainsCropPlan = defineLink({
-  apiName: "cellContainsCropPlan",
+export const objSilenAgricultureReview = defineObject({
+  apiName: "SilenAgricultureReview",
+  displayName: "Silen Agriculture Review",
+  pluralDisplayName: "Silen Agriculture Reviews",
+  description: "A governed review record for silen (silent/autonomous) agriculture operations, carrying charter gates and maturity assessments.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reviewDigest: str(),
+    completedAt: ts(),
+    maturityLevel: int(),
+    charterGatePassed: bool(),
+    resourceGatePassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCellContainsRoboticsUnit = defineLink({
+  apiName: "cellContainsRoboticsUnit",
+  one: {
+    object: objCultivationCell,
+    metadata: {
+      apiName: "deployedUnits",
+      displayName: "deployedUnits",
+      pluralDisplayName: "deployedUnits",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHarvestRoboticsUnit,
+    metadata: {
+      apiName: "hostCell",
+      displayName: "hostCell",
+      pluralDisplayName: "hostCell",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCellHasCropPlanAttestation = defineLink({
+  apiName: "cellHasCropPlanAttestation",
   one: {
     object: objCultivationCell,
     metadata: {
@@ -237,17 +318,17 @@ export const linkCellContainsCropPlan = defineLink({
   toMany: {
     object: objCropPlanAttestation,
     metadata: {
-      apiName: "cultivationCell",
-      displayName: "cultivationCell",
-      pluralDisplayName: "cultivationCell",
+      apiName: "governingCell",
+      displayName: "governingCell",
+      pluralDisplayName: "governingCell",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cellId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCropPlanYieldsFoodLot = defineLink({
-  apiName: "cropPlanYieldsFoodLot",
+export const linkCropPlanAttestationYieldsFoodLot = defineLink({
+  apiName: "cropPlanAttestationYieldsFoodLot",
   one: {
     object: objCropPlanAttestation,
     metadata: {
@@ -260,59 +341,13 @@ export const linkCropPlanYieldsFoodLot = defineLink({
   toMany: {
     object: objFoodLotAttestation,
     metadata: {
-      apiName: "cropPlanAttestation",
-      displayName: "cropPlanAttestation",
-      pluralDisplayName: "cropPlanAttestation",
+      apiName: "sourceAttestation",
+      displayName: "sourceAttestation",
+      pluralDisplayName: "sourceAttestation",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "attestationId",
-});
-
-export const linkHarvestUnitOperatesInCell = defineLink({
-  apiName: "harvestUnitOperatesInCell",
-  one: {
-    object: objHarvestRoboticsUnit,
-    metadata: {
-      apiName: "cultivationCells",
-      displayName: "cultivationCells",
-      pluralDisplayName: "cultivationCells",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCultivationCell,
-    metadata: {
-      apiName: "harvestRoboticsUnit",
-      displayName: "harvestRoboticsUnit",
-      pluralDisplayName: "harvestRoboticsUnit",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "robotUnitId",
-});
-
-export const linkSilenReviewCoversCell = defineLink({
-  apiName: "silenReviewCoversCell",
-  one: {
-    object: objSilenAgricultureReview,
-    metadata: {
-      apiName: "cultivationCells",
-      displayName: "cultivationCells",
-      pluralDisplayName: "cultivationCells",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCultivationCell,
-    metadata: {
-      apiName: "silenAgricultureReview",
-      displayName: "silenAgricultureReview",
-      pluralDisplayName: "silenAgricultureReview",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "reviewId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkFoodLotDispatchedAsParcel = defineLink({
@@ -329,64 +364,95 @@ export const linkFoodLotDispatchedAsParcel = defineLink({
   toMany: {
     object: objParcelAttestation,
     metadata: {
-      apiName: "foodLotAttestation",
-      displayName: "foodLotAttestation",
-      pluralDisplayName: "foodLotAttestation",
+      apiName: "sourceFoodLot",
+      displayName: "sourceFoodLot",
+      pluralDisplayName: "sourceFoodLot",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "lotAttestationId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCellReviewedBySilenReview = defineLink({
+  apiName: "cellReviewedBySilenReview",
+  one: {
+    object: objCultivationCell,
+    metadata: {
+      apiName: "silenAgricultureReviews",
+      displayName: "silenAgricultureReviews",
+      pluralDisplayName: "silenAgricultureReviews",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSilenAgricultureReview,
+    metadata: {
+      apiName: "reviewedCell",
+      displayName: "reviewedCell",
+      pluralDisplayName: "reviewedCell",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "mitsuhoAgricultureOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "mitsuhoAgricultureOntologyGovernedRecords",
+      displayName: "mitsuhoAgricultureOntologyGovernedRecords",
+      pluralDisplayName: "mitsuhoAgricultureOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCultivationCell,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "mitsuhoAgricultureOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "mitsuhoAgricultureOntologyDomainItems",
+      displayName: "mitsuhoAgricultureOntologyDomainItems",
+      pluralDisplayName: "mitsuhoAgricultureOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCultivationCell,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionActivateCultivationCell = defineCreateObjectAction({
   objectType: objCultivationCell,
   apiName: "activate-cultivation-cell",
   displayName: "Activate Cultivation Cell",
-  description: "Activates a cultivation cell after charter gate approval, setting isCharterGated to false and recording the review timestamp.",
+  description: "Activates a cultivation cell under charter gates, setting the active flag and recording the activation timestamp. Requires Council gate for GMO-enabled cells.",
   status: "active",
   parameterConfiguration: {
-    cellId: reqStr(),
+    entityId: reqStr(),
     cellType: reqStr(),
     capacityKilojoulesPerDay: reqDbl(),
-    isCharterGated: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIssueCropPlanAttestation = defineCreateObjectAction({
-  objectType: objCropPlanAttestation,
-  apiName: "issue-crop-plan-attestation",
-  displayName: "Issue Crop Plan Attestation",
-  description: "Creates and issues a new crop plan attestation, validating that GMO content requires Council attestation and seed is non-patented.",
-  status: "active",
-  parameterConfiguration: {
-    attestationId: reqStr(),
-    cropVariety: reqStr(),
-    plannedAreaHectares: reqDbl(),
-    isGmoAttested: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSealFoodLotAttestation = defineCreateObjectAction({
-  objectType: objFoodLotAttestation,
-  apiName: "seal-food-lot-attestation",
-  displayName: "Seal Food Lot Attestation",
-  description: "Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    lotAttestationId: reqStr(),
-    lotCode: reqStr(),
-    totalEnergyKilojoules: reqDbl(),
-    isPreservationVerified: reqBool(),
+    active: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +465,13 @@ export const actionDeployHarvestRoboticsUnit = defineCreateObjectAction({
   objectType: objHarvestRoboticsUnit,
   apiName: "deploy-harvest-robotics-unit",
   displayName: "Deploy Harvest Robotics Unit",
-  description: "Deploys a robotics unit (Giemon or Otete) to a cultivation cell, running field readiness checks.",
+  description: "Deploys a robotics unit into a cultivation cell, recording deployment timestamp and setting operational status. Validates robotics class inheritance.",
   status: "active",
   parameterConfiguration: {
-    robotUnitId: reqStr(),
-    robotClass: reqStr(),
-    operatingHours: reqInt(),
-    isFieldReady: reqBool(),
+    entityId: reqStr(),
+    roboticsClass: reqStr(),
+    deployedAt: reqTs(),
+    operational: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,17 +480,36 @@ export const actionDeployHarvestRoboticsUnit = defineCreateObjectAction({
   },
 });
 
-export const actionCompleteSilenAgricultureReview = defineCreateObjectAction({
-  objectType: objSilenAgricultureReview,
-  apiName: "complete-silen-agriculture-review",
-  displayName: "Complete Silen Agriculture Review",
-  description: "Finalizes a silen agriculture review, computing the compliance score and confirming ocean fishing exclusion.",
+export const actionIssueCropPlanAttestation = defineCreateObjectAction({
+  objectType: objCropPlanAttestation,
+  apiName: "issue-crop-plan-attestation",
+  displayName: "Issue Crop Plan Attestation",
+  description: "Issues a crop plan attestation bound to a cultivation cell, computing the plan digest and applying Council and witness gates.",
   status: "active",
   parameterConfiguration: {
-    reviewId: reqStr(),
-    reviewScope: reqStr(),
-    complianceScore: reqDbl(),
-    isOceanFishingProhibited: reqBool(),
+    entityId: reqStr(),
+    planDigest: reqStr(),
+    issuedAt: reqTs(),
+    councilGated: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSealFoodLotAttestation = defineCreateObjectAction({
+  objectType: objFoodLotAttestation,
+  apiName: "seal-food-lot-attestation",
+  displayName: "Seal Food Lot Attestation",
+  description: "Seals a food production lot attestation, computing the lot digest, recording energy content, and applying preservation method gates.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    lotDigest: reqStr(),
+    sealedAt: reqTs(),
+    energyContentKilojoules: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,13 +522,32 @@ export const actionDispatchParcelAttestation = defineCreateObjectAction({
   objectType: objParcelAttestation,
   apiName: "dispatch-parcel-attestation",
   displayName: "Dispatch Parcel Attestation",
-  description: "Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time.",
+  description: "Dispatches a food parcel attestation, validating egress posture under Green-Cross ADR-2608130100 and binding recipient DID for chain-of-custody.",
   status: "active",
   parameterConfiguration: {
-    parcelAttestationId: reqStr(),
-    parcelCode: reqStr(),
-    destinationRegion: reqStr(),
-    isColdChainVerified: reqBool(),
+    entityId: reqStr(),
+    parcelDigest: reqStr(),
+    dispatchedAt: reqTs(),
+    recipientDid: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteSilenAgricultureReview = defineCreateObjectAction({
+  objectType: objSilenAgricultureReview,
+  apiName: "complete-silen-agriculture-review",
+  displayName: "Complete Silen Agriculture Review",
+  description: "Completes a silen agriculture review, recording maturity level, charter gate and resource gate assessments, and the completion timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reviewDigest: reqStr(),
+    completedAt: reqTs(),
+    maturityLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

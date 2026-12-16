@@ -18,31 +18,33 @@ import type {
 
 export namespace FoodLotAttestation {
   export type PropertyKeys =
-    | 'attestationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'energyContentKilojoules'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPreservationVerified'
-    | 'lotAttestationId'
-    | 'lotCode'
+    | 'lotDigest'
+    | 'ontologyVerificationState'
+    | 'preservationMethod'
+    | 'repositoryAnchorId'
     | 'sealedAt'
-    | 'totalEnergyKilojoules'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cropPlanAttestation: $SingleLinkAccessor<CropPlanAttestation>;
     readonly parcelAttestations: ParcelAttestation.ObjectSet;
+    readonly sourceAttestation: $SingleLinkAccessor<CropPlanAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +60,18 @@ export namespace FoodLotAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'EnergyContentKilojoules'
+     */
+    readonly energyContentKilojoules: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -70,33 +84,33 @@ export namespace FoodLotAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsPreservationVerified'
+     *   display name: 'LotDigest'
      */
-    readonly isPreservationVerified: $PropType['boolean'] | undefined;
+    readonly lotDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotAttestationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lotAttestationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotCode'
+     *   display name: 'PreservationMethod'
      */
-    readonly lotCode: $PropType['string'] | undefined;
+    readonly preservationMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SealedAt'
      */
     readonly sealedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalEnergyKilojoules'
-     */
-    readonly totalEnergyKilojoules: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +144,16 @@ export interface FoodLotAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FoodLotAttestation';
-  primaryKeyApiName: 'lotAttestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FoodLotAttestation.ObjectSet;
     props: FoodLotAttestation.Props;
     linksType: FoodLotAttestation.Links;
     strictProps: FoodLotAttestation.StrictProps;
-    requiredProps: 'lotAttestationId';
+    requiredProps: 'entityId';
     apiName: 'FoodLotAttestation';
-    description: 'A signed attestation for a food production lot, ensuring traceability from seed to plate under the L2 Sustenance Tier governance.';
+    description: 'A governed attestation lexicon record sealing a food production lot, binding quality, provenance, and safety gates.';
     displayName: 'Food Lot Attestation';
     icon: {
       type: 'blueprint';
@@ -148,25 +162,25 @@ export interface FoodLotAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cropPlanAttestation: $ObjectMetadata.Link<CropPlanAttestation, false>;
       parcelAttestations: $ObjectMetadata.Link<ParcelAttestation, true>;
+      sourceAttestation: $ObjectMetadata.Link<CropPlanAttestation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lotAttestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +196,18 @@ export interface FoodLotAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnergyContentKilojoules'
+       */
+      energyContentKilojoules: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -194,33 +220,33 @@ export interface FoodLotAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPreservationVerified'
+       *   display name: 'LotDigest'
        */
-      isPreservationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lotDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotAttestationId'
+       *   display name: 'OntologyVerificationState'
        */
-      lotAttestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotCode'
+       *   display name: 'PreservationMethod'
        */
-      lotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      preservationMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SealedAt'
        */
       sealedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalEnergyKilojoules'
-       */
-      totalEnergyKilojoules: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +262,7 @@ export interface FoodLotAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.FoodLotAttestation';
     status: 'ACTIVE';
-    titleProperty: 'lotAttestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const FoodLotAttestation = {
   type: 'object',
   apiName: 'FoodLotAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lotAttestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FoodLotAttestation',

@@ -15,7 +15,9 @@ export {
   CropPlanAttestation,
   CultivationCell,
   FoodLotAttestation,
+  RepositoryAnchor,
   HarvestRoboticsUnit,
+  SekaiShushuDomain,
   ParcelAttestation,
   SilenAgricultureReview,
 } from './ontology/objects.js';

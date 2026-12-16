@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-cultivation-cell": {
       "apiName": "activate-cultivation-cell",
-      "description": "Activates a cultivation cell after charter gate approval, setting isCharterGated to false and recording the review timestamp.",
+      "description": "Activates a cultivation cell under charter gates, setting the active flag and recording the activation timestamp. Requires Council gate for GMO-enabled cells.",
       "displayName": "Activate Cultivation Cell",
       "operations": [
         {
@@ -11,21 +11,39 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capacityKilojoulesPerDay": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "CapacityKilojoulesPerDay",
-          "required": true,
-          "typeClasses": []
-        },
-        "cellId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CellId",
           "required": true,
           "typeClasses": []
         },
@@ -56,6 +74,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -82,6 +109,15 @@
               }
             }
           }
+        },
+        "gmoAttestationRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "GmoAttestationRequired",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -118,39 +154,21 @@
             }
           }
         },
-        "isCharterGated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCharterGated",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastCharterReview": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastCharterReview",
-          "required": false,
-          "typeClasses": []
-        },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "robotUnitId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RobotUnitId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "complete-silen-agriculture-review": {
       "apiName": "complete-silen-agriculture-review",
-      "description": "Finalizes a silen agriculture review, computing the compliance score and confirming ocean fishing exclusion.",
+      "description": "Completes a silen agriculture review, recording maturity level, charter gate and resource gate assessments, and the completion timestamp.",
       "displayName": "Complete Silen Agriculture Review",
       "operations": [
         {
@@ -187,12 +205,30 @@
         }
       ],
       "parameters": {
-        "complianceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceScore",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "charterGatePassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CharterGatePassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
           "required": true,
           "typeClasses": []
         },
@@ -211,6 +247,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,40 +321,49 @@
             }
           }
         },
-        "isOceanFishingProhibited": {
+        "maturityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MaturityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resourceGatePassed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOceanFishingProhibited",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewId",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewScope",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReviewedAt",
+          "displayName": "ResourceGatePassed",
           "required": false,
+          "typeClasses": []
+        },
+        "reviewDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewDigest",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "deploy-harvest-robotics-unit": {
       "apiName": "deploy-harvest-robotics-unit",
-      "description": "Deploys a robotics unit (Giemon or Otete) to a cultivation cell, running field readiness checks.",
+      "description": "Deploys a robotics unit into a cultivation cell, recording deployment timestamp and setting operational status. Validates robotics class inheritance.",
       "displayName": "Deploy Harvest Robotics Unit",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,12 +417,30 @@
           "required": true,
           "typeClasses": []
         },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,48 +506,48 @@
             }
           }
         },
-        "isFieldReady": {
+        "harvestThroughputPerHour": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HarvestThroughputPerHour",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operational": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFieldReady",
+          "displayName": "Operational",
           "required": true,
           "typeClasses": []
         },
-        "lastMaintenance": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastMaintenance",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "operatingHours": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OperatingHours",
-          "required": true,
-          "typeClasses": []
-        },
-        "robotClass": {
+        "roboticsClass": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RobotClass",
-          "required": true,
-          "typeClasses": []
-        },
-        "robotUnitId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RobotUnitId",
+          "displayName": "RoboticsClass",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +575,7 @@
     },
     "dispatch-parcel-attestation": {
       "apiName": "dispatch-parcel-attestation",
-      "description": "Dispatches a parcel linked to a food lot, verifying cold chain integrity and recording dispatch time.",
+      "description": "Dispatches a food parcel attestation, validating egress posture under Green-Cross ADR-2608130100 and binding recipient DID for chain-of-custody.",
       "displayName": "Dispatch Parcel Attestation",
       "operations": [
         {
@@ -503,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -512,22 +602,13 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationRegion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationRegion",
-          "required": true,
-          "typeClasses": []
-        },
         "dispatchedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "DispatchedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -536,6 +617,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,40 +691,40 @@
             }
           }
         },
-        "isColdChainVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsColdChainVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "lotAttestationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LotAttestationId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "parcelAttestationId": {
+        "parcelDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParcelAttestationId",
+          "displayName": "ParcelDigest",
           "required": true,
           "typeClasses": []
         },
-        "parcelCode": {
+        "recipientDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParcelCode",
+          "displayName": "RecipientDid",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +751,7 @@
     },
     "issue-crop-plan-attestation": {
       "apiName": "issue-crop-plan-attestation",
-      "description": "Creates and issues a new crop plan attestation, validating that GMO content requires Council attestation and seed is non-patented.",
+      "description": "Issues a crop plan attestation bound to a cultivation cell, computing the plan digest and applying Council and witness gates.",
       "displayName": "Issue Crop Plan Attestation",
       "operations": [
         {
@@ -670,22 +760,22 @@
         }
       ],
       "parameters": {
-        "attestationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "cellId": {
+        "councilGated": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "CellId",
-          "required": false,
+          "displayName": "CouncilGated",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -697,21 +787,21 @@
           "required": true,
           "typeClasses": []
         },
-        "cropVariety": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CropVariety",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,31 +867,40 @@
             }
           }
         },
-        "isGmoAttested": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsGmoAttested",
-          "required": true,
-          "typeClasses": []
-        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "IssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "plannedAreaHectares": {
+        "planDigest": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlannedAreaHectares",
+          "displayName": "PlanDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -821,6 +920,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "witnessGated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "WitnessGated",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.issue-crop-plan-attestation",
@@ -828,7 +936,7 @@
     },
     "seal-food-lot-attestation": {
       "apiName": "seal-food-lot-attestation",
-      "description": "Seals a food lot attestation, verifying preservation protocols and recording the sealedAt timestamp.",
+      "description": "Seals a food production lot attestation, computing the lot digest, recording energy content, and applying preservation method gates.",
       "displayName": "Seal Food Lot Attestation",
       "operations": [
         {
@@ -837,12 +945,12 @@
         }
       ],
       "parameters": {
-        "attestationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -861,6 +969,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "energyContentKilojoules": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EnergyContentKilojoules",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -926,31 +1052,40 @@
             }
           }
         },
-        "isPreservationVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPreservationVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "lotAttestationId": {
+        "lotDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LotAttestationId",
+          "displayName": "LotDigest",
           "required": true,
           "typeClasses": []
         },
-        "lotCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LotCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preservationMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PreservationMethod",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sealedAt": {
@@ -959,15 +1094,6 @@
           },
           "description": "",
           "displayName": "SealedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "totalEnergyKilojoules": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TotalEnergyKilojoules",
           "required": true,
           "typeClasses": []
         },
@@ -996,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-mitsuho under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CropPlanAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,11 +1233,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cultivationCell",
+          "apiName": "governingCell",
           "cardinality": "ONE",
-          "displayName": "cultivationCell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.CultivationCell.cell-contains-crop-plan.CropPlanAttestation",
+          "displayName": "governingCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CultivationCell.cell-has-crop-plan-attestation.CropPlanAttestation",
           "objectTypeApiName": "CultivationCell",
           "status": "ACTIVE"
         },
@@ -1127,7 +1245,7 @@
           "apiName": "foodLotAttestations",
           "cardinality": "MANY",
           "displayName": "foodLotAttestations",
-          "linkTypeRid": "ri.CropPlanAttestation.crop-plan-yields-food-lot.FoodLotAttestation",
+          "linkTypeRid": "ri.CropPlanAttestation.crop-plan-attestation-yields-food-lot.FoodLotAttestation",
           "objectTypeApiName": "FoodLotAttestation",
           "status": "ACTIVE"
         }
@@ -1136,7 +1254,7 @@
         "aliases": [],
         "apiName": "CropPlanAttestation",
         "datasources": [],
-        "description": "A signed attestation record governing a crop plan, produced via the lex/cropPlanAttestation lexicon and wire/lexicons/cropPlanAttestation.json schema.",
+        "description": "A governed attestation lexicon record binding a crop plan to a cultivation cell, carrying Council and witness gates for production authorization.",
         "displayName": "Crop Plan Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1144,26 +1262,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "attestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.CropPlanAttestation.attestationId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CropPlanAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellId": {
+          "councilGated": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "CellId",
-            "rid": "ri.CropPlanAttestation.cellId",
+            "displayName": "CouncilGated",
+            "rid": "ri.CropPlanAttestation.councilGated",
             "status": {
               "type": "active"
             },
@@ -1182,24 +1300,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cropVariety": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CropVariety",
-            "rid": "ri.CropPlanAttestation.cropVariety",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CropPlanAttestation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CropPlanAttestation.entityId",
             "status": {
               "type": "active"
             },
@@ -1230,18 +1348,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGmoAttested": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsGmoAttested",
-            "rid": "ri.CropPlanAttestation.isGmoAttested",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "issuedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1254,12 +1360,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedAreaHectares": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PlannedAreaHectares",
-            "rid": "ri.CropPlanAttestation.plannedAreaHectares",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CropPlanAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlanDigest",
+            "rid": "ri.CropPlanAttestation.planDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CropPlanAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1289,18 +1419,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "witnessGated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "WitnessGated",
+            "rid": "ri.CropPlanAttestation.witnessGated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CropPlanAttestation",
         "status": "ACTIVE",
-        "titleProperty": "attestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CultivationCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,29 +1451,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "cropPlanAttestations",
+          "apiName": "deployedUnits",
           "cardinality": "MANY",
-          "displayName": "cropPlanAttestations",
-          "linkTypeRid": "ri.CultivationCell.cell-contains-crop-plan.CropPlanAttestation",
-          "objectTypeApiName": "CropPlanAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "harvestRoboticsUnit",
-          "cardinality": "ONE",
-          "displayName": "harvestRoboticsUnit",
-          "foreignKeyPropertyApiName": "robotUnitId",
-          "linkTypeRid": "ri.HarvestRoboticsUnit.harvest-unit-operates-in-cell.CultivationCell",
+          "displayName": "deployedUnits",
+          "linkTypeRid": "ri.CultivationCell.cell-contains-robotics-unit.HarvestRoboticsUnit",
           "objectTypeApiName": "HarvestRoboticsUnit",
           "status": "ACTIVE"
         },
         {
-          "apiName": "silenAgricultureReview",
-          "cardinality": "ONE",
-          "displayName": "silenAgricultureReview",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilenAgricultureReview.silen-review-covers-cell.CultivationCell",
+          "apiName": "cropPlanAttestations",
+          "cardinality": "MANY",
+          "displayName": "cropPlanAttestations",
+          "linkTypeRid": "ri.CultivationCell.cell-has-crop-plan-attestation.CropPlanAttestation",
+          "objectTypeApiName": "CropPlanAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "silenAgricultureReviews",
+          "cardinality": "MANY",
+          "displayName": "silenAgricultureReviews",
+          "linkTypeRid": "ri.CultivationCell.cell-reviewed-by-silen-review.SilenAgricultureReview",
           "objectTypeApiName": "SilenAgricultureReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mitsuho-agriculture-ontology-to-repository-anchor.CultivationCell",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mitsuho-agriculture-ontology-to-canonical-parent.CultivationCell",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1339,7 +1497,7 @@
         "aliases": [],
         "apiName": "CultivationCell",
         "datasources": [],
-        "description": "A production cell (field, aquaculture pond, fermentation vessel, or robotics bay) within the Mitsuho actor, governed by charter gates and ISIC Rev.5 0161 classification.",
+        "description": "A governed production cell (field, aquaculture tank, fermentation chamber, or robotics bay) within the mitsuho food-and-agriculture actor, classified by ISIC Rev.5 0161.",
         "displayName": "Cultivation Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1347,26 +1505,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cellId",
+        "primaryKey": "entityId",
         "properties": {
-          "capacityKilojoulesPerDay": {
+          "activatedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "CapacityKilojoulesPerDay",
-            "rid": "ri.CultivationCell.capacityKilojoulesPerDay",
+            "displayName": "ActivatedAt",
+            "rid": "ri.CultivationCell.activatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellId": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.CultivationCell.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.CultivationCell.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CultivationCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityKilojoulesPerDay": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityKilojoulesPerDay",
+            "rid": "ri.CultivationCell.capacityKilojoulesPerDay",
             "status": {
               "type": "active"
             },
@@ -1409,12 +1591,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CultivationCell.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.CultivationCell.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gmoAttestationRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "GmoAttestationRequired",
+            "rid": "ri.CultivationCell.gmoAttestationRequired",
             "status": {
               "type": "active"
             },
@@ -1433,48 +1639,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCharterGated": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCharterGated",
-            "rid": "ri.CultivationCell.isCharterGated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastCharterReview": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastCharterReview",
-            "rid": "ri.CultivationCell.lastCharterReview",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.CultivationCell.reviewId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CultivationCell.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "robotUnitId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RobotUnitId",
-            "rid": "ri.CultivationCell.robotUnitId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CultivationCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1508,14 +1690,14 @@
         },
         "rid": "ri.CultivationCell",
         "status": "ACTIVE",
-        "titleProperty": "cellId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FoodLotAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1524,11 +1706,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cropPlanAttestation",
+          "apiName": "sourceAttestation",
           "cardinality": "ONE",
-          "displayName": "cropPlanAttestation",
-          "foreignKeyPropertyApiName": "attestationId",
-          "linkTypeRid": "ri.CropPlanAttestation.crop-plan-yields-food-lot.FoodLotAttestation",
+          "displayName": "sourceAttestation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CropPlanAttestation.crop-plan-attestation-yields-food-lot.FoodLotAttestation",
           "objectTypeApiName": "CropPlanAttestation",
           "status": "ACTIVE"
         },
@@ -1545,7 +1727,7 @@
         "aliases": [],
         "apiName": "FoodLotAttestation",
         "datasources": [],
-        "description": "A signed attestation for a food production lot, ensuring traceability from seed to plate under the L2 Sustenance Tier governance.",
+        "description": "A governed attestation lexicon record sealing a food production lot, binding quality, provenance, and safety gates.",
         "displayName": "Food Lot Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1553,14 +1735,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "lotAttestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.FoodLotAttestation.attestationId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FoodLotAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1591,6 +1773,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "energyContentKilojoules": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EnergyContentKilojoules",
+            "rid": "ri.FoodLotAttestation.energyContentKilojoules",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FoodLotAttestation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1615,36 +1821,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPreservationVerified": {
+          "lotDigest": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPreservationVerified",
-            "rid": "ri.FoodLotAttestation.isPreservationVerified",
+            "displayName": "LotDigest",
+            "rid": "ri.FoodLotAttestation.lotDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotAttestationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotAttestationId",
-            "rid": "ri.FoodLotAttestation.lotAttestationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FoodLotAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotCode": {
+          "preservationMethod": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotCode",
-            "rid": "ri.FoodLotAttestation.lotCode",
+            "displayName": "PreservationMethod",
+            "rid": "ri.FoodLotAttestation.preservationMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FoodLotAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1657,18 +1875,6 @@
             },
             "displayName": "SealedAt",
             "rid": "ri.FoodLotAttestation.sealedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalEnergyKilojoules": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalEnergyKilojoules",
-            "rid": "ri.FoodLotAttestation.totalEnergyKilojoules",
             "status": {
               "type": "active"
             },
@@ -1702,14 +1908,14 @@
         },
         "rid": "ri.FoodLotAttestation",
         "status": "ACTIVE",
-        "titleProperty": "lotAttestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HarvestRoboticsUnit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1718,10 +1924,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cultivationCells",
-          "cardinality": "MANY",
-          "displayName": "cultivationCells",
-          "linkTypeRid": "ri.HarvestRoboticsUnit.harvest-unit-operates-in-cell.CultivationCell",
+          "apiName": "hostCell",
+          "cardinality": "ONE",
+          "displayName": "hostCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CultivationCell.cell-contains-robotics-unit.HarvestRoboticsUnit",
           "objectTypeApiName": "CultivationCell",
           "status": "ACTIVE"
         }
@@ -1730,7 +1937,7 @@
         "aliases": [],
         "apiName": "HarvestRoboticsUnit",
         "datasources": [],
-        "description": "A robotics unit (Giemon crawler or Otete arm) deployed for harvest operations, inheriting capabilities from the kuni-umi platform.",
+        "description": "An autonomous or semi-autonomous robotics unit (Giemon-class crawler or higher) deployed for harvest operations within a cultivation cell.",
         "displayName": "Harvest Robotics Unit",
         "icon": {
           "color": "#2D72D2",
@@ -1738,8 +1945,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "robotUnitId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HarvestRoboticsUnit.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1752,12 +1971,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.HarvestRoboticsUnit.deployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HarvestRoboticsUnit.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HarvestRoboticsUnit.entityId",
             "status": {
               "type": "active"
             },
@@ -1788,60 +2031,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFieldReady": {
+          "harvestThroughputPerHour": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HarvestThroughputPerHour",
+            "rid": "ri.HarvestRoboticsUnit.harvestThroughputPerHour",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HarvestRoboticsUnit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFieldReady",
-            "rid": "ri.HarvestRoboticsUnit.isFieldReady",
+            "displayName": "Operational",
+            "rid": "ri.HarvestRoboticsUnit.operational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMaintenance": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastMaintenance",
-            "rid": "ri.HarvestRoboticsUnit.lastMaintenance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "operatingHours": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OperatingHours",
-            "rid": "ri.HarvestRoboticsUnit.operatingHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "robotClass": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RobotClass",
-            "rid": "ri.HarvestRoboticsUnit.robotClass",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HarvestRoboticsUnit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "robotUnitId": {
+          "roboticsClass": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RobotUnitId",
-            "rid": "ri.HarvestRoboticsUnit.robotUnitId",
+            "displayName": "RoboticsClass",
+            "rid": "ri.HarvestRoboticsUnit.roboticsClass",
             "status": {
               "type": "active"
             },
@@ -1875,14 +2118,14 @@
         },
         "rid": "ri.HarvestRoboticsUnit",
         "status": "ACTIVE",
-        "titleProperty": "robotUnitId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ParcelAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1891,10 +2134,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "foodLotAttestation",
+          "apiName": "sourceFoodLot",
           "cardinality": "ONE",
-          "displayName": "foodLotAttestation",
-          "foreignKeyPropertyApiName": "lotAttestationId",
+          "displayName": "sourceFoodLot",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.FoodLotAttestation.food-lot-dispatched-as-parcel.ParcelAttestation",
           "objectTypeApiName": "FoodLotAttestation",
           "status": "ACTIVE"
@@ -1904,7 +2147,7 @@
         "aliases": [],
         "apiName": "ParcelAttestation",
         "datasources": [],
-        "description": "An attestation record for a distribution parcel, linking food lots to delivery destinations under governance.",
+        "description": "A governed attestation lexicon record dispatching a food parcel to a designated recipient, carrying egress and chain-of-custody gates.",
         "displayName": "Parcel Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1912,26 +2155,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "parcelAttestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ParcelAttestation.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParcelAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationRegion": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DestinationRegion",
-            "rid": "ri.ParcelAttestation.destinationRegion",
+            "displayName": "CreatedAt",
+            "rid": "ri.ParcelAttestation.createdAt",
             "status": {
               "type": "active"
             },
@@ -1962,6 +2205,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ParcelAttestation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1986,48 +2241,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isColdChainVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsColdChainVerified",
-            "rid": "ri.ParcelAttestation.isColdChainVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParcelAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotAttestationId": {
+          "parcelDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotAttestationId",
-            "rid": "ri.ParcelAttestation.lotAttestationId",
+            "displayName": "ParcelDigest",
+            "rid": "ri.ParcelAttestation.parcelDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parcelAttestationId": {
+          "recipientDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParcelAttestationId",
-            "rid": "ri.ParcelAttestation.parcelAttestationId",
+            "displayName": "RecipientDid",
+            "rid": "ri.ParcelAttestation.recipientDid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parcelCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParcelCode",
-            "rid": "ri.ParcelAttestation.parcelCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParcelAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2061,14 +2316,14 @@
         },
         "rid": "ri.ParcelAttestation",
         "status": "ACTIVE",
-        "titleProperty": "parcelAttestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SilenAgricultureReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2077,10 +2332,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cultivationCells",
-          "cardinality": "MANY",
-          "displayName": "cultivationCells",
-          "linkTypeRid": "ri.SilenAgricultureReview.silen-review-covers-cell.CultivationCell",
+          "apiName": "reviewedCell",
+          "cardinality": "ONE",
+          "displayName": "reviewedCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CultivationCell.cell-reviewed-by-silen-review.SilenAgricultureReview",
           "objectTypeApiName": "CultivationCell",
           "status": "ACTIVE"
         }
@@ -2089,7 +2345,7 @@
         "aliases": [],
         "apiName": "SilenAgricultureReview",
         "datasources": [],
-        "description": "A governance review record for silen (submerged/aquaculture) agriculture operations, produced via the lex/silenAgricultureReview lexicon.",
+        "description": "A governed review record for silen (silent/autonomous) agriculture operations, carrying charter gates and maturity assessments.",
         "displayName": "Silen Agriculture Review",
         "icon": {
           "color": "#2D72D2",
@@ -2097,14 +2353,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reviewId",
+        "primaryKey": "entityId",
         "properties": {
-          "complianceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComplianceScore",
-            "rid": "ri.SilenAgricultureReview.complianceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenAgricultureReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterGatePassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CharterGatePassed",
+            "rid": "ri.SilenAgricultureReview.charterGatePassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.SilenAgricultureReview.completedAt",
             "status": {
               "type": "active"
             },
@@ -2135,6 +2415,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SilenAgricultureReview.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2159,48 +2451,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOceanFishingProhibited": {
+          "maturityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaturityLevel",
+            "rid": "ri.SilenAgricultureReview.maturityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenAgricultureReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenAgricultureReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resourceGatePassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOceanFishingProhibited",
-            "rid": "ri.SilenAgricultureReview.isOceanFishingProhibited",
+            "displayName": "ResourceGatePassed",
+            "rid": "ri.SilenAgricultureReview.resourceGatePassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "reviewDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.SilenAgricultureReview.reviewId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewScope": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReviewScope",
-            "rid": "ri.SilenAgricultureReview.reviewScope",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReviewedAt",
-            "rid": "ri.SilenAgricultureReview.reviewedAt",
+            "displayName": "ReviewDigest",
+            "rid": "ri.SilenAgricultureReview.reviewDigest",
             "status": {
               "type": "active"
             },
@@ -2234,57 +2538,179 @@
         },
         "rid": "ri.SilenAgricultureReview",
         "status": "ACTIVE",
-        "titleProperty": "reviewId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mitsuhoAgricultureOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mitsuhoAgricultureOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mitsuho-agriculture-ontology-to-repository-anchor.CultivationCell",
+          "objectTypeApiName": "CultivationCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mitsuhoAgricultureOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mitsuhoAgricultureOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mitsuho-agriculture-ontology-to-canonical-parent.CultivationCell",
+          "objectTypeApiName": "CultivationCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMitsuho",
-    "description": "Governed ontology for the Mitsuho food-production actor covering crop cultivation, aquaculture, alternative protein, harvest robotics, and attestation-gated food lots within the Liberation Ladder L2 S",
+    "description": "Governed ontology for the mitsuho (瑞穂) food-and-agriculture actor covering cultivation cells, harvest robotics, attestation lexicons, and silen agriculture reviews within the Liberation Ladder L2 Sust",
     "displayName": "Mitsuho Food & Agriculture Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mitsuho-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
